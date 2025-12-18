@@ -1,0 +1,9 @@
+torch==2.9.0+cu128
+triton==3.5.0
+numpy<2
+transformers==4.57.3
+einops==0.8.1
+tokenizers==0.22.1
+
+mamba-ssm==2.2.6.post3
+causal-conv1d==1.5.3.post1

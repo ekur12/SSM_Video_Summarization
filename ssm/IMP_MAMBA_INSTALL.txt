@@ -1,0 +1,32 @@
+1. create conda environment with python=3.10
+2. module purge
+module load cuda/12.8.1
+module load gcc/11.2.0
+3. export CC=$(which gcc)
+export CXX=$(which g++)
+4. echo $CC
+echo $CXX
+5. pip install "numpy<2"
+6. pip install ninja
+export USE_NINJA=1
+7. pip install torch==2.9.0+cu128 \
+  --index-url https://download.pytorch.org/whl/cu128
+8. pip install triton einops transformers
+9. pip install causal-conv1d \
+  --no-build-isolation --no-cache-dir --no-binary=:all:
+10. cd /fs/clip-projects/rlab-ugrad/ekurella/ssm/mamba
+rm -rf build/ *.egg-info
+pip cache purge
+11. pip install -e . --no-build-isolation --no-cache-dir  --no-binary=:all:
+======================================
+EVERY NEW SESSION RUN:
+1. module purge
+module load cuda/12.8.1
+module load gcc/11.2.0
+2. export CC=$(which gcc)
+export CXX=$(which g++)
+3. echo $CC
+echo $CXX
+4. export USE_NINJA=1
+
+
